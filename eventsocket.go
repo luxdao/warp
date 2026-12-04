@@ -9,9 +9,9 @@ import (
 	"os"
 	"syscall"
 
-	"github.com/luxfi/ids"
-	log "github.com/luxfi/log"
-	"github.com/luxfi/warp/socket"
+	"lux.network/ids"
+	log "lux.network/log"
+	"lux.network/warp/socket"
 )
 
 // firstErr collects the first non-nil error from a series of operations.
@@ -37,14 +37,14 @@ type AcceptorContext interface {
 }
 
 // Acceptor is implemented when a struct is monitoring if a message is accepted.
-// This mirrors the interface in github.com/luxfi/node/consensus but uses
+// This mirrors the interface in lux.network/node/consensus but uses
 // AcceptorContext instead of *runtime.Runtime to avoid circular imports.
 type Acceptor interface {
 	Accept(ctx AcceptorContext, containerID ids.ID, container []byte) error
 }
 
 // AcceptorGroup manages multiple acceptors per chain.
-// This mirrors the interface in github.com/luxfi/node/consensus but uses
+// This mirrors the interface in lux.network/node/consensus but uses
 // the local Acceptor interface to avoid circular imports.
 type AcceptorGroup interface {
 	RegisterAcceptor(chainID ids.ID, acceptorName string, acceptor Acceptor, dieOnError bool) error

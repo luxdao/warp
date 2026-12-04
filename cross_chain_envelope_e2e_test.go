@@ -22,10 +22,10 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/luxfi/crypto/bls"
-	"github.com/luxfi/ids"
-	"github.com/luxfi/pq"
-	sig "github.com/luxfi/warp/crypto/signature"
+	"lux.network/crypto/bls"
+	"lux.network/ids"
+	"lux.network/pq"
+	sig "lux.network/warp/crypto/signature"
 	"github.com/stretchr/testify/require"
 )
 

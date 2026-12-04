@@ -7,8 +7,8 @@ import (
 	"context"
 	"time"
 
-	"github.com/luxfi/ids"
-	"github.com/luxfi/p2p"
+	"lux.network/ids"
+	"lux.network/p2p"
 )
 
 // Handler handles messages between nodes.

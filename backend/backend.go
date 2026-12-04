@@ -9,11 +9,11 @@ import (
 	"fmt"
 	"sync"
 
-	"github.com/luxfi/crypto/bls"
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/ids"
-	"github.com/luxfi/warp"
-	"github.com/luxfi/warp/signer"
+	"lux.network/crypto/bls"
+	"lux.network/geth/common"
+	"lux.network/ids"
+	"lux.network/warp"
+	"lux.network/warp/signer"
 )
 
 // Backend is the interface for warp message handling

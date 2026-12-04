@@ -11,8 +11,8 @@ This guide walks you through creating, signing, and verifying a cross-chain mess
 
 ```go
 import (
-    "github.com/luxfi/warp"
-    "github.com/luxfi/ids"
+    "lux.network/warp"
+    "lux.network/ids"
 )
 
 // Define message parameters
@@ -35,8 +35,8 @@ To sign a message, you need BLS keys for the validators:
 
 ```go
 import (
-    "github.com/luxfi/crypto/bls"
-    "github.com/luxfi/warp"
+    "lux.network/crypto/bls"
+    "lux.network/warp"
 )
 
 // Generate test keys (in production, use secure key management)
@@ -99,7 +99,7 @@ if signed.Equal(parsed) {
 For structured cross-chain calls, use the payload types:
 
 ```go
-import "github.com/luxfi/warp/payload"
+import "lux.network/warp/payload"
 
 // Create an addressed call payload
 sourceAddr := []byte{0x01, 0x02, 0x03} // Source contract address
@@ -120,7 +120,7 @@ unsigned, err := warp.NewUnsignedMessage(
 
 ## Complete Example
 
-See the [example/simple.go](https://github.com/luxfi/warp/blob/main/example/simple.go) file for a complete working example.
+See the [example/simple.go](https://github.com/luxdao/warp/blob/main/example/simple.go) file for a complete working example.
 
 ## Next Steps
 

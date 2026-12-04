@@ -52,9 +52,9 @@ primitive analyses (FIPS 204, FIPS 205, LP-073, LP-075).
 | Registry's classical opt-in gate | ✅ `TestRegister_Classical_OptIn` / `TestNewPQNativeRegistry_RefusesClassical` |
 | Replay protection (ID = `D`) | ✅ `TestE2E_ID_PreservedAcrossWire`, `TestEnvelopeIDStable` |
 | Decoder panic-freedom | ✅ `FuzzEnvelope` + `FuzzEnvelopeRaw` + `FuzzZapReader` + `FuzzSignatureSchemeLegParser` + `FuzzCorruptedMLDSACertSet` (≥ 100k execs/run) |
-| BLS12-381 aggregate verify | ✅ Inherited from `luxfi/crypto/bls` (audited primitive) |
-| ML-DSA-65 single-party verify | ⚠ Inherited from `luxfi/crypto/mldsa` (Cloudflare CIRCL backend) |
-| Pulsar / Corona threshold verify | ⚠ Inherited from `luxfi/pulsar` / `luxfi/corona` (Lux primitives) |
+| BLS12-381 aggregate verify | ✅ Inherited from `lux.network/crypto/bls` (audited primitive) |
+| ML-DSA-65 single-party verify | ⚠ Inherited from `lux.network/crypto/mldsa` (Cloudflare CIRCL backend) |
+| Pulsar / Corona threshold verify | ⚠ Inherited from `lux.network/pulsar` / `lux.network/corona` (Lux primitives) |
 | Bridge-quorum trust inheritance | ❌ Out of scope — verifier's responsibility |
 | ML-DSA aggregation primitive | ❌ NOT present in FIPS 204 — see §3.3 |
 | Network-layer transport security | ❌ Out of scope — see `TRANSPORT.md` |
@@ -124,8 +124,8 @@ directions, not production primitives.
 ### §3.4 NOT proved: side-channel safety in this module
 
 Warp's contribution is wire-format + posture-gate logic; the
-cryptographic primitives live in `luxfi/crypto/bls`, `luxfi/crypto/
-mldsa`, `luxfi/pulsar`, `luxfi/corona`. Constant-time analysis of
+cryptographic primitives live in `lux.network/crypto/bls`, `lux.network/crypto/
+mldsa`, `lux.network/pulsar`, `lux.network/corona`. Constant-time analysis of
 those primitives lives in their respective TCB documents:
 
 - BLS12-381: `blst` upstream constant-time; reviewed.
@@ -145,7 +145,7 @@ integrity (encryption, replay window, congestion control,
 DDoS resistance) is the responsibility of the transporter.
 
 In the Lux ecosystem, inter-node carriers use
-`github.com/luxfi/zap` for transport — see `TRANSPORT.md` for
+`lux.network/zap` for transport — see `TRANSPORT.md` for
 the integration shape. Warp envelopes are carried verbatim by
 ZAP (no transformation); ZAP provides the transport-layer
 properties (TLS 1.3 with hybrid X25519 + ML-KEM-768 key

@@ -25,7 +25,7 @@ import (
 	"errors"
 	"strings"
 
-	"github.com/luxfi/ids"
+	"lux.network/ids"
 )
 
 // P3Q errors.

@@ -15,9 +15,9 @@ import (
 	"bytes"
 	"testing"
 
-	"github.com/luxfi/crypto/bls"
-	"github.com/luxfi/ids"
-	"github.com/luxfi/pq"
+	"lux.network/crypto/bls"
+	"lux.network/ids"
+	"lux.network/pq"
 )
 
 func makeSchemeFuzzSeed(t testing.TB, hasPulse, hasCert bool) []byte {

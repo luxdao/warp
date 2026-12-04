@@ -7,7 +7,7 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/luxfi/pq"
+	"lux.network/pq"
 )
 
 // TestEnvelope_HasPQEvidence pins the contract: HasPQEvidence

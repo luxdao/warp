@@ -26,7 +26,7 @@ Validators participate in Warp by:
 ### Generate BLS Keys
 
 ```go
-import "github.com/luxfi/crypto/bls"
+import "lux.network/crypto/bls"
 
 // Generate a new key pair (do this once and store securely)
 secretKey, err := bls.NewSecretKey()
@@ -43,7 +43,7 @@ publicKeyBytes := bls.PublicKeyToCompressedBytes(publicKey)
 ### Create the Signer
 
 ```go
-import "github.com/luxfi/warp/signer"
+import "lux.network/warp/signer"
 
 // For local signing
 localSigner := signer.NewLocalSigner(secretKey)
@@ -59,7 +59,7 @@ Create a verifier to validate messages before signing:
 ```go
 import (
     "context"
-    "github.com/luxfi/warp"
+    "lux.network/warp"
 )
 
 type ValidatorVerifier struct {
@@ -99,9 +99,9 @@ Handle incoming signature requests:
 import (
     "context"
     "time"
-    "github.com/luxfi/ids"
-    "github.com/luxfi/p2p"
-    "github.com/luxfi/warp"
+    "lux.network/ids"
+    "lux.network/p2p"
+    "lux.network/warp"
 )
 
 type SignatureHandler struct {
@@ -143,8 +143,8 @@ Register your validator and handler:
 
 ```go
 import (
-    "github.com/luxfi/warp"
-    "github.com/luxfi/warp/backend"
+    "lux.network/warp"
+    "lux.network/warp/backend"
 )
 
 // Create validator info
@@ -174,7 +174,7 @@ network.RegisterHandler("warp", handler)
 For collecting signatures from other validators:
 
 ```go
-import "github.com/luxfi/warp/signature-aggregator/api"
+import "lux.network/warp/signature-aggregator/api"
 
 type Aggregator struct {
     network Network

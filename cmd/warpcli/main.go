@@ -8,7 +8,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/luxfi/warp/types"
+	"lux.network/warp/types"
 	"github.com/spf13/cobra"
 )
 

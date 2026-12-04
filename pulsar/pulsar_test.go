@@ -9,12 +9,12 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/luxfi/crypto/bls"
-	"github.com/luxfi/ids"
-	"github.com/luxfi/warp"
+	"lux.network/crypto/bls"
+	"lux.network/ids"
+	"lux.network/warp"
 	"github.com/stretchr/testify/require"
 
-	corona "github.com/luxfi/corona/threshold"
+	corona "lux.network/corona/threshold"
 )
 
 // runPulsarCeremony runs a full t-of-n threshold signing ceremony against

@@ -29,8 +29,8 @@ import (
 	"context"
 	"testing"
 
-	"github.com/luxfi/pq"
-	sig "github.com/luxfi/warp/crypto/signature"
+	"lux.network/pq"
+	sig "lux.network/warp/crypto/signature"
 	"github.com/stretchr/testify/require"
 )
 

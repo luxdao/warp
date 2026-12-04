@@ -3,7 +3,7 @@
 
 package warp
 
-import "github.com/luxfi/p2p"
+import "lux.network/p2p"
 
 // Error is an alias for p2p.Error for backward compatibility
 type Error = p2p.Error

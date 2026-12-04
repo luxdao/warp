@@ -6,8 +6,8 @@ package warp
 import (
 	"context"
 
-	"github.com/luxfi/ids"
-	"github.com/luxfi/math/set"
+	"lux.network/ids"
+	"lux.network/math/set"
 )
 
 // FakeSender is a test implementation of Sender that does nothing.

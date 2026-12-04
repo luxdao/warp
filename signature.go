@@ -8,8 +8,8 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/luxfi/crypto/bls"
-	"github.com/luxfi/ids"
+	"lux.network/crypto/bls"
+	"lux.network/ids"
 )
 
 // BitSetSignature is the Beam lane of a Envelope: a BLS aggregate

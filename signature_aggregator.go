@@ -9,12 +9,12 @@ import (
 	"fmt"
 	"math/big"
 
-	log "github.com/luxfi/log"
+	log "lux.network/log"
 
-	"github.com/luxfi/crypto/bls"
-	"github.com/luxfi/ids"
-	"github.com/luxfi/math/set"
-	"github.com/luxfi/p2p"
+	"lux.network/crypto/bls"
+	"lux.network/ids"
+	"lux.network/math/set"
+	"lux.network/p2p"
 )
 
 var errFailedVerification = errors.New("failed verification")

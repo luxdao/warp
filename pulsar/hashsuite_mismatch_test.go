@@ -18,7 +18,7 @@ package pulsar
 import (
 	"testing"
 
-	"github.com/luxfi/warp"
+	"lux.network/warp"
 	"github.com/stretchr/testify/require"
 )
 

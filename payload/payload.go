@@ -7,7 +7,7 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/luxfi/geth/rlp"
+	"lux.network/geth/rlp"
 )
 
 // Payload types

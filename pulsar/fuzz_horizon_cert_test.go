@@ -25,8 +25,8 @@
 //
 // File path note: the task spec lists this as
 // `~/work/lux/pulsar/reshare/fuzz_horizon_cert_test.go`, but
-// HorizonCertificate is defined in github.com/luxfi/warp/pulsar (a
-// downstream consumer of github.com/luxfi/pulsar). Placing the fuzz
+// HorizonCertificate is defined in lux.network/warp/pulsar (a
+// downstream consumer of lux.network/pulsar). Placing the fuzz
 // harness in pulsar/reshare would introduce an import cycle
 // (warp/pulsar already imports pulsar; pulsar importing warp/pulsar
 // closes the cycle). The harness lives here, beside the type it
@@ -38,9 +38,9 @@ import (
 	"bytes"
 	"testing"
 
-	"github.com/luxfi/crypto/bls"
-	"github.com/luxfi/ids"
-	"github.com/luxfi/warp"
+	"lux.network/crypto/bls"
+	"lux.network/ids"
+	"lux.network/warp"
 )
 
 // FuzzHorizonCertificate exercises Marshal / Unmarshal / PrismVerify

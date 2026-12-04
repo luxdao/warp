@@ -20,7 +20,7 @@ Warp is Lux Network's native cross-chain messaging (XCM) protocol, enabling secu
 ## Architecture Overview
 
 ```
-github.com/luxfi/warp
+lux.network/warp
 ├── message.go         # Core message types (UnsignedMessage, Message)
 ├── signature.go       # BLS signature handling (BitSetSignature)
 ├── validator.go       # Validator set management
@@ -34,7 +34,7 @@ github.com/luxfi/warp
 ## Quick Example
 
 ```go
-import "github.com/luxfi/warp"
+import "lux.network/warp"
 
 // Create an unsigned message
 unsigned, err := warp.NewUnsignedMessage(
@@ -53,7 +53,7 @@ err = warp.VerifyMessage(signed, networkID, validatorState, quorumNum, quorumDen
 ## Installation
 
 ```bash
-go get github.com/luxfi/warp@v1.18.0
+go get lux.network/warp@v1.18.0
 ```
 
 ## Documentation Sections
@@ -77,24 +77,24 @@ go get github.com/luxfi/warp@v1.18.0
 
 | Version | Date | Highlights |
 |---------|------|------------|
-| v1.18.0 | 2024 | **LP-118 merged** - Verifier, SignatureHandler, SignatureAggregator moved from `github.com/luxfi/p2p/lp118` to warp package |
+| v1.18.0 | 2024 | **LP-118 merged** - Verifier, SignatureHandler, SignatureAggregator moved from `lux.network/p2p/lp118` to warp package |
 | v1.17.0 | 2024 | L1 validator registration payloads |
 | v1.16.0 | 2024 | Enhanced signature aggregation |
 
 ## LP-118 Migration (v1.18.0)
 
-As of v1.18.0, all functionality from `github.com/luxfi/p2p/lp118` has been consolidated into the warp package:
+As of v1.18.0, all functionality from `lux.network/p2p/lp118` has been consolidated into the warp package:
 
 ```go
 // Old imports (deprecated)
-import "github.com/luxfi/p2p/lp118"
+import "lux.network/p2p/lp118"
 
 // New imports
-import "github.com/luxfi/warp"
+import "lux.network/warp"
 ```
 
 See the [Signature Request API](/docs/api/signature-request) for complete migration guide.
 
 ## License
 
-Lux Warp is licensed under the [LICENSE](https://github.com/luxfi/warp/blob/main/LICENSE).
+Lux Warp is licensed under the [LICENSE](https://github.com/luxdao/warp/blob/main/LICENSE).

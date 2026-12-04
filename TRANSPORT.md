@@ -33,7 +33,7 @@ The transporter:
 ## Canonical transporter in the Lux ecosystem: ZAP
 
 Inter-node carriage of Warp envelopes inside the Lux ecosystem
-uses **`github.com/luxfi/zap`** (Zero-copy Application Protocol).
+uses **`lux.network/zap`** (Zero-copy Application Protocol).
 ZAP is a binary serialization protocol with optional TLS 1.3
 transport security.
 
@@ -41,7 +41,7 @@ transport security.
 
 The Lux ecosystem rule (per global CLAUDE.md):
 
-> Inter-node: ZAP (github.com/luxfi/zap), NOT p2p or gRPC/protobuf.
+> Inter-node: ZAP (lux.network/zap), NOT p2p or gRPC/protobuf.
 
 The rationale is:
 
@@ -85,11 +85,11 @@ message.
 Implementation status:
 
 - Warp envelope bytes: stable wire format (this push, Tier A).
-- ZAP transport: stable wire format (`github.com/luxfi/zap` v0.x).
+- ZAP transport: stable wire format (`lux.network/zap` v0.x).
 - Integration glue: **not in this repository**. The integration
-  lives in the Lux node (`github.com/luxfi/node`) and the
-  signature-aggregator service (`github.com/luxfi/signature-aggregator`).
-  Warp itself does NOT import `github.com/luxfi/zap` — keeping
+  lives in the Lux node (`lux.network/node`) and the
+  signature-aggregator service (`lux.network/signature-aggregator`).
+  Warp itself does NOT import `lux.network/zap` — keeping
   the dependency direction clean.
 
 ## Other transporters
@@ -121,15 +121,15 @@ Any transporter that respects this rule works.
 
 ## Where ZAP integration lives
 
-Warp does NOT import `github.com/luxfi/zap`. The integration
+Warp does NOT import `lux.network/zap`. The integration
 lives in two places:
 
-1. **`github.com/luxfi/node`** — the Lux node integrates warp and
+1. **`lux.network/node`** — the Lux node integrates warp and
    ZAP through the signature-aggregator path. The node has a
    small adapter that wraps a warp envelope in a ZAP message
    for inter-node delivery.
 
-2. **`github.com/luxfi/signature-aggregator`** — the service
+2. **`lux.network/signature-aggregator`** — the service
    that collects per-validator signatures and emits the final
    `Envelope`. The service uses ZAP for its API surface;
    clients call the service over ZAP and receive completed

@@ -30,9 +30,9 @@ Cross-chain messaging with Warp involves:
 
 ```go
 import (
-    "github.com/luxfi/warp"
-    "github.com/luxfi/warp/payload"
-    "github.com/luxfi/ids"
+    "lux.network/warp"
+    "lux.network/warp/payload"
+    "lux.network/ids"
 )
 
 // Define your cross-chain call
@@ -66,7 +66,7 @@ Validators sign the message using the signature aggregator:
 ```go
 import (
     "context"
-    "github.com/luxfi/warp/signer"
+    "lux.network/warp/signer"
 )
 
 // Set up signer backend with validators you control
@@ -80,7 +80,7 @@ signed, err := signerBackend.Sign(ctx, unsigned, []int{myValidatorIndex})
 For distributed signing, use the signature aggregator:
 
 ```go
-import "github.com/luxfi/warp/signature-aggregator/api"
+import "lux.network/warp/signature-aggregator/api"
 
 // Request signatures from other validators
 response, err := aggregator.GetSignature(ctx, &api.GetSignatureRequest{
@@ -93,7 +93,7 @@ response, err := aggregator.GetSignature(ctx, &api.GetSignatureRequest{
 
 ```go
 import (
-    "github.com/luxfi/warp"
+    "lux.network/warp"
 )
 
 // Parse the incoming message
@@ -134,7 +134,7 @@ Here's a complete token bridge example:
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.20;
 
-import "@luxfi/warp/contracts/IWarpMessenger.sol";
+import "@luxdao/warp/contracts/IWarpMessenger.sol";
 
 contract TokenBridge {
     IWarpMessenger public warp = IWarpMessenger(0x0200000000000000000000000000000000000005);
@@ -165,7 +165,7 @@ contract TokenBridge {
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.20;
 
-import "@luxfi/warp/contracts/IWarpMessenger.sol";
+import "@luxdao/warp/contracts/IWarpMessenger.sol";
 
 contract TokenReceiver {
     IWarpMessenger public warp = IWarpMessenger(0x0200000000000000000000000000000000000005);

@@ -54,7 +54,7 @@ sig := warp.NewBitSetSignature(signerBits, aggregatedSignature)
 ### Single Signer
 
 ```go
-import "github.com/luxfi/crypto/bls"
+import "lux.network/crypto/bls"
 
 // Sign raw bytes
 signature, err := warp.Sign(msgBytes, secretKey)
@@ -116,7 +116,7 @@ The quorum check uses safe integer arithmetic to prevent overflow:
 
 ## BLS Cryptography
 
-Warp uses the BLS12-381 curve via `github.com/luxfi/crypto/bls`:
+Warp uses the BLS12-381 curve via `lux.network/crypto/bls`:
 
 | Component | Size |
 |-----------|------|
@@ -127,7 +127,7 @@ Warp uses the BLS12-381 curve via `github.com/luxfi/crypto/bls`:
 ### Key Operations
 
 ```go
-import "github.com/luxfi/crypto/bls"
+import "lux.network/crypto/bls"
 
 // Generate a new key pair
 sk, err := bls.NewSecretKey()

@@ -27,7 +27,7 @@ package warp
 import (
 	"fmt"
 
-	"github.com/luxfi/ids"
+	"lux.network/ids"
 )
 
 // CoronaKeyEra is the resolved Corona group-key record for a

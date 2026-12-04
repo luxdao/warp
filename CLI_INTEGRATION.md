@@ -12,7 +12,7 @@ make build-cli
 sudo make install
 
 # Or download pre-built binary
-curl -L https://github.com/luxfi/warp/releases/latest/download/warp-linux-amd64.tar.gz | tar xz
+curl -L https://github.com/luxdao/warp/releases/latest/download/warp-linux-amd64.tar.gz | tar xz
 sudo mv warp /usr/local/bin/
 ```
 
@@ -75,10 +75,10 @@ lux warp relay
 make docker-build
 
 # Run with Docker
-docker run --rm luxfi/warp:latest create --source 0xAA --dest 0xBB --payload "Hello"
+docker run --rm lux.network/warp:latest create --source 0xAA --dest 0xBB --payload "Hello"
 
 # Run relay server
-docker run -d -p 9650:9650 luxfi/warp:latest serve
+docker run -d -p 9650:9650 lux.network/warp:latest serve
 ```
 
 ## Library Usage
@@ -86,7 +86,7 @@ docker run -d -p 9650:9650 luxfi/warp:latest serve
 Warp can also be used as a Go library:
 
 ```go
-import "github.com/luxfi/warp"
+import "lux.network/warp"
 
 // Create a message
 msg := warp.NewMessage(sourceChain, destChain, payload)
@@ -133,7 +133,7 @@ relay:
 
 ```bash
 # Clone repository
-git clone https://github.com/luxfi/warp
+git clone https://github.com/luxdao/warp
 cd warp
 
 # Install dependencies
@@ -165,10 +165,10 @@ Pre-built binaries are available for:
 - macOS (amd64, arm64)
 - Windows (amd64)
 
-Download from: https://github.com/luxfi/warp/releases
+Download from: https://github.com/luxdao/warp/releases
 
 ## Support
 
 - Documentation: https://docs.lux.network/warp
-- Issues: https://github.com/luxfi/warp/issues
+- Issues: https://github.com/luxdao/warp/issues
 - Discord: https://discord.gg/lux

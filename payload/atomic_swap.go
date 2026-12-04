@@ -9,7 +9,7 @@ import (
 	"fmt"
 	"math/big"
 
-	"github.com/luxfi/ids"
+	"lux.network/ids"
 )
 
 // Atomic Swap Operation Types

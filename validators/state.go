@@ -6,8 +6,8 @@ package validators
 import (
 	"context"
 
-	"github.com/luxfi/evm/iface"
-	"github.com/luxfi/geth/common"
+	"lux.network/evm/iface"
+	"lux.network/geth/common"
 )
 
 // State wraps the validator state to provide special handling for the Primary Network

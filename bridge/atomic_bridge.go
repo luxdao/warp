@@ -16,10 +16,10 @@ import (
 	"sync"
 	"time"
 
-	"github.com/luxfi/ids"
-	"github.com/luxfi/warp"
-	"github.com/luxfi/warp/backend"
-	"github.com/luxfi/warp/payload"
+	"lux.network/ids"
+	"lux.network/warp"
+	"lux.network/warp/backend"
+	"lux.network/warp/payload"
 )
 
 // Chain IDs for the Lux network

@@ -14,7 +14,7 @@ import (
 	"sync/atomic"
 	"syscall"
 
-	log "github.com/luxfi/log"
+	log "lux.network/log"
 )
 
 // firstErr collects the first non-nil error from a series of operations.

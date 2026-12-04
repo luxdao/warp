@@ -18,13 +18,13 @@ unsound regardless of how well-implemented the envelope verifier is.
 
 | Primitive | Module | What you trust | Audit ref |
 |---|---|---|---|
-| BLS12-381 aggregate (Beam) | `github.com/luxfi/crypto/bls` | `supranational/blst` constant-time correctness; co-CDH hardness | blst upstream audit + LP-075 |
-| ML-DSA-65 single-party | `github.com/luxfi/crypto/mldsa` (Cloudflare CIRCL backend) | NIST FIPS 204 spec text; CIRCL implementation correctness; MLWE / MSIS hardness | NIST FIPS 204 (August 2024) + CIRCL audit |
-| SLH-DSA single-party | `github.com/luxfi/crypto/slhdsa` (Cloudflare CIRCL backend) | NIST FIPS 205 spec text; CIRCL implementation correctness; hash-function security | NIST FIPS 205 + CIRCL audit |
-| Pulsar threshold (R-LWE) | `github.com/luxfi/pulsar` | Pulsar Class N1 byte-equality theorem; R-LWE / Ring-SIS hardness; jasmin-ct constant-time | `~/work/lux/pulsar/CRYPTOGRAPHER-SIGN-OFF.md` |
-| Corona threshold (R-LWE) | `github.com/luxfi/corona` | Corona implementation correctness; R-LWE hardness; dudect constant-time | `~/work/lux/corona/CRYPTOGRAPHER-SIGN-OFF.md` |
+| BLS12-381 aggregate (Beam) | `lux.network/crypto/bls` | `supranational/blst` constant-time correctness; co-CDH hardness | blst upstream audit + LP-075 |
+| ML-DSA-65 single-party | `lux.network/crypto/mldsa` (Cloudflare CIRCL backend) | NIST FIPS 204 spec text; CIRCL implementation correctness; MLWE / MSIS hardness | NIST FIPS 204 (August 2024) + CIRCL audit |
+| SLH-DSA single-party | `lux.network/crypto/slhdsa` (Cloudflare CIRCL backend) | NIST FIPS 205 spec text; CIRCL implementation correctness; hash-function security | NIST FIPS 205 + CIRCL audit |
+| Pulsar threshold (R-LWE) | `lux.network/pulsar` | Pulsar Class N1 byte-equality theorem; R-LWE / Ring-SIS hardness; jasmin-ct constant-time | `~/work/lux/pulsar/CRYPTOGRAPHER-SIGN-OFF.md` |
+| Corona threshold (R-LWE) | `lux.network/corona` | Corona implementation correctness; R-LWE hardness; dudect constant-time | `~/work/lux/corona/CRYPTOGRAPHER-SIGN-OFF.md` |
 | legacy-Keccak256 (digest `D` / envelope IDs) | `golang.org/x/crypto/sha3` (`NewLegacyKeccak256`) | Keccak256 correctness; second-preimage resistance; byte-match with the EVM `keccak256` opcode | NIST FIPS 202 (Keccak) |
-| Pulsar hash suite (`"Pulsar-SHA3"`) | `crypto/sha3` (Go x/crypto), inside `luxfi/pulsar` / `luxfi/corona` | Go x/crypto SHA-3 correctness; standard Keccak preimage resistance | NIST FIPS 202 |
+| Pulsar hash suite (`"Pulsar-SHA3"`) | `crypto/sha3` (Go x/crypto), inside `lux.network/pulsar` / `lux.network/corona` | Go x/crypto SHA-3 correctness; standard Keccak preimage resistance | NIST FIPS 202 |
 
 ## §2 Implementation TCB
 
@@ -33,11 +33,11 @@ unsound regardless of how well-implemented the envelope verifier is.
 | **Go toolchain** | Go 1.26.4 compiler + runtime; `crypto/rand` randomness quality | Version pinned in `go.mod` (`go 1.26.4`) |
 | **`warp/zap.go`** (in-package) | ZAP canonical-TLV codec: fixed-width BE ints, `u32`-framed varbytes, trim-canonical bitset, trailing-byte rejection | This module; KAT-locked; fuzz-tested (`FuzzZapReader`) |
 | **`golang.org/x/crypto/sha3`** | `NewLegacyKeccak256` for the digest `D` | Go x/crypto; pinned by FIPS 202 |
-| **`luxfi/geth/common`** | `common.Hash` 32-byte helper | go-ethereum upstream; reviewed |
-| **`luxfi/ids`** | 32-byte ID type + SHAKE-256 derivation | Reviewed; pinned by FIPS 202 |
-| **`luxfi/log`** | Structured-log emission (no secret material) | Reviewed; warp emits only public envelope metadata |
-| **`luxfi/pq`** | The single posture gate `pq.ValidateMode` + `pq.Mode` enum | This module; the entire gate is 16 lines (`gate.go`) |
-| **`luxfi/lattice`** | R-LWE polynomial arithmetic backend for Pulse byte layout | Reviewed (`lattigo` fork) |
+| **`lux.network/geth/common`** | `common.Hash` 32-byte helper | go-ethereum upstream; reviewed |
+| **`lux.network/ids`** | 32-byte ID type + SHAKE-256 derivation | Reviewed; pinned by FIPS 202 |
+| **`lux.network/log`** | Structured-log emission (no secret material) | Reviewed; warp emits only public envelope metadata |
+| **`lux.network/pq`** | The single posture gate `pq.ValidateMode` + `pq.Mode` enum | This module; the entire gate is 16 lines (`gate.go`) |
+| **`lux.network/lattice`** | R-LWE polynomial arithmetic backend for Pulse byte layout | Reviewed (`lattigo` fork) |
 
 The implementation TCB is intentionally small. Warp's root package
 imports no networking, no consensus, no chain state. The
@@ -58,7 +58,7 @@ validator-set snapshot, mode) → (nil | error).
 | Layer | What you trust | Mitigations |
 |---|---|---|
 | **Validator key custody** | Operator's HSM / KMS for BLS / ML-DSA / threshold-share material | Not warp's responsibility; operator runbook in `DEPLOYMENT-RUNBOOK.md` |
-| **Source-chain validator set integrity** | Source chain's consensus protocol + slashing rules | Inherited from `luxfi/consensus`; out of scope for warp |
+| **Source-chain validator set integrity** | Source chain's consensus protocol + slashing rules | Inherited from `lux.network/consensus`; out of scope for warp |
 | **Destination-chain validator-set registry** | Destination chain's record of source-chain GroupKey lineage | Implemented as a contract; `pulsar.GroupKeyResolver` interface |
 | **Time / timestamp source** | Source chain's wall-clock for replay-window decisions | Out of scope; warp's replay protection is content-addressed (`Message.ID()` = `D`) |
 | **Network transport** | ZAP (or other transporter) integrity / authenticity guarantees | See `TRANSPORT.md`; ZAP carries warp envelopes verbatim |

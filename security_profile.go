@@ -34,7 +34,7 @@
 
 package warp
 
-import "github.com/luxfi/pq"
+import "lux.network/pq"
 
 // HasPQEvidence implements pq.PQEvidencer. Either PQ lane counts — the Corona
 // Ringtail threshold is primary and O(1); the ML-DSA cert-set is the O(n)

@@ -2,11 +2,11 @@
 
 # Lux Warp — Cross-Chain Messaging (Tier A)
 
-[![Open in Hanzo](https://hanzo.app/badges/open-in-hanzo.svg)](https://hanzo.app/dev/open?repo=github.com/luxfi/warp&ref=main&action=open) [![Edit with Hanzo](https://hanzo.app/badges/edit-with-hanzo.svg)](https://hanzo.app/dev/open?repo=github.com/luxfi/warp&ref=main&action=edit) [![Deploy with Hanzo](https://hanzo.app/badges/deploy-with-hanzo.svg)](https://hanzo.app/dev/open?repo=github.com/luxfi/warp&ref=main&action=deploy)
+[![Open in Hanzo](https://hanzo.app/badges/open-in-hanzo.svg)](https://hanzo.app/dev/open?repo=lux.network/warp&ref=main&action=open) [![Edit with Hanzo](https://hanzo.app/badges/edit-with-hanzo.svg)](https://hanzo.app/dev/open?repo=lux.network/warp&ref=main&action=edit) [![Deploy with Hanzo](https://hanzo.app/badges/deploy-with-hanzo.svg)](https://hanzo.app/dev/open?repo=lux.network/warp&ref=main&action=deploy)
 
 > Lux is not merely adding post-quantum signatures to a chain; it defines a hybrid finality architecture for DAG-native consensus, with protocol-agnostic threshold lifecycle, post-quantum threshold sealing, and cross-chain propagation of Horizon finality.
 
-See [LP-105 §Claims and evidence](https://github.com/luxfi/lps/blob/main/LP-105-lux-stack-lexicon.md#claims-and-evidence) for the canonical claims/evidence table and the ten architectural commitments — single source of truth.
+See [LP-105 §Claims and evidence](https://github.com/luxdao/lps/blob/main/LP-105-lux-stack-lexicon.md#claims-and-evidence) for the canonical claims/evidence table and the ten architectural commitments — single source of truth.
 
 Cross-chain messaging protocol for the Lux Network. Source-chain
 validators sign an outbound message; the destination chain verifies
@@ -36,12 +36,12 @@ See `LEGACY-CLASSICAL.md` for the policy and deprecation timeline.
 
 **Related modules**:
 
-- [`luxfi/pulsar`](https://github.com/luxfi/pulsar) — Pulsar R-LWE threshold kernel (powers the Pulse lane).
-- [`luxfi/corona`](https://github.com/luxfi/corona) — Corona R-LWE threshold (alternate Pulse implementation).
-- [`luxfi/magnetar`](https://github.com/luxfi/magnetar) — SLH-DSA certificate profile.
-- [`luxfi/quasar`](https://github.com/luxfi/quasar) — Quasar consensus engine (consumes warp envelopes for Horizon finality).
-- [`luxfi/pq`](https://github.com/luxfi/pq) — canonical `pq.Mode` and posture gate (`pq.ValidateMode`).
-- [`luxfi/zap`](https://github.com/luxfi/zap) — inter-node transport for warp envelopes (see `TRANSPORT.md`).
+- [`lux.network/pulsar`](https://github.com/luxdao/pulsar) — Pulsar R-LWE threshold kernel (powers the Pulse lane).
+- [`lux.network/corona`](https://github.com/luxdao/corona) — Corona R-LWE threshold (alternate Pulse implementation).
+- [`lux.network/magnetar`](https://github.com/luxdao/magnetar) — SLH-DSA certificate profile.
+- [`lux.network/quasar`](https://github.com/luxdao/quasar) — Quasar consensus engine (consumes warp envelopes for Horizon finality).
+- [`lux.network/pq`](https://github.com/luxdao/pq) — canonical `pq.Mode` and posture gate (`pq.ValidateMode`).
+- [`lux.network/zap`](https://github.com/luxdao/zap) — inter-node transport for warp envelopes (see `TRANSPORT.md`).
 
 ## Lanes
 
@@ -65,7 +65,7 @@ ciphertext as the `Message.Payload` in the same envelope format
 ## Architecture
 
 ```
-github.com/luxfi/warp
+lux.network/warp
 ├── message.go         Message — the signed subject (folds the PQ lineage)
 ├── codec.go           ZAP domain constants + digest D construction
 ├── zap.go             ZAP canonical-TLV wire codec (the ONE codec)
@@ -156,8 +156,8 @@ Bootstrap, Reshare, and Reanchor events (LP-073 §"Key-Era Lifecycle").
 
 ```go
 import (
-    "github.com/luxfi/warp"
-    warppulsar "github.com/luxfi/warp/pulsar"
+    "lux.network/warp"
+    warppulsar "lux.network/warp/pulsar"
 )
 
 // Build + sign the Beam:
@@ -192,4 +192,4 @@ the envelope with `warp.NewEnvelope(msg, beam, pulseBytes, certSetBytes)`.
 
 ## Module path
 
-`github.com/luxfi/warp`. Build & test with `GOWORK=off go test ./...`.
+`lux.network/warp`. Build & test with `GOWORK=off go test ./...`.

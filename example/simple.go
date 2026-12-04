@@ -6,7 +6,7 @@ package main
 import (
 	"fmt"
 
-	"github.com/luxfi/warp/types"
+	"lux.network/warp/types"
 )
 
 // SimpleMessage implements the types.Message interface

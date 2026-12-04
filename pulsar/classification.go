@@ -30,7 +30,7 @@ import (
 	"errors"
 	"strings"
 
-	"github.com/luxfi/warp"
+	"lux.network/warp"
 )
 
 // ErrNotHorizonFinal is returned when an envelope cannot be lifted into

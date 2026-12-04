@@ -26,7 +26,7 @@
 //	  ├── CoronaVerifier      (interface: VerifyRingtailThreshold)
 //	  └── VerifyWithOptions / VerifyPQLanes / verifyFinalityEvidence
 //
-//	warp/pulsar (this pkg; imports github.com/luxfi/corona)
+//	warp/pulsar (this pkg; imports lux.network/corona)
 //	  ├── RingtailVerifier    (CoronaVerifier impl; corona sig over CoronaSigningBytes(D))
 //	  └── HorizonCertificate  (LP-105 §"HorizonCertificate" helper)
 //
@@ -45,14 +45,14 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/luxfi/ids"
-	"github.com/luxfi/warp"
+	"lux.network/ids"
+	"lux.network/warp"
 
-	corona "github.com/luxfi/corona/threshold"
+	corona "lux.network/corona/threshold"
 
-	"github.com/luxfi/lattice/v7/ring"
-	"github.com/luxfi/lattice/v7/utils/buffer"
-	"github.com/luxfi/lattice/v7/utils/structs"
+	"lux.network/lattice/v7/ring"
+	"lux.network/lattice/v7/utils/buffer"
+	"lux.network/lattice/v7/utils/structs"
 )
 
 // Errors returned by the Warp Corona Ringtail lane path.
@@ -233,7 +233,7 @@ func SerializeCoronaSig(sig *corona.Signature) ([]byte, error) {
 // for ring-parameter changes without admitting buffer-bomb inputs that
 // could OOM or stack-overflow the lattigo deserializer on attacker-
 // controlled length prefixes. Hardened in response to a fuzz finding
-// against `luxfi/lattice/v7`'s `ReadUint64Slice` recursion (Mar-3).
+// against `lux.network/lattice/v7`'s `ReadUint64Slice` recursion (Mar-3).
 //
 // The cap is also a recursion bound: lattigo's ReadUint64Slice
 // recurses by length field, so bounding the byte stream bounds the
@@ -263,7 +263,7 @@ const MaxLatticeUintSliceLen = 4096
 //	  uint64 LE coeff_count
 //	  coeff_count × uint64 LE  // the coefficient slice
 //
-// luxfi/lattice/v7's `ReadUint64Slice` recurses on the declared
+// lux.network/lattice/v7's `ReadUint64Slice` recurses on the declared
 // length field without bounding by available bytes. An attacker can
 // supply a frame with an inner length-prefix of 0xFFFFFFFF and only
 // a few bytes of payload, triggering an unrecoverable stack overflow
@@ -360,7 +360,7 @@ func DeserializeCoronaSig(b []byte) (sig *corona.Signature, err error) {
 	}
 
 	// Convert any lattigo-deserialize panic into a clean error. The
-	// known offender is `luxfi/lattice/v7/utils/buffer/reader.go`
+	// known offender is `lux.network/lattice/v7/utils/buffer/reader.go`
 	// `ReadUint64Slice` which recurses on partial-peek without
 	// making progress; tracked upstream and bounded here.
 	defer func() {

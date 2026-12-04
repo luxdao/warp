@@ -16,7 +16,7 @@
 //     tag bound into every ML-DSA / SLH-DSA signature
 //
 // Profile gating (strict-PQ vs hybrid vs classical) lives in
-// github.com/luxfi/pq and applies a SINGLE function across every
+// lux.network/pq and applies a SINGLE function across every
 // consumer of the registry (envelope verifier, tx-pool admission,
 // DEX order verify, ZAP attestation). The registry is dumb about
 // posture — it just knows which schemes are PQ and which are not.
@@ -43,12 +43,12 @@ const (
 	SchemeMLDSA65 Scheme = "ml-dsa-65"
 
 	// SchemePulsar is Lux's R-LWE threshold signature kernel
-	// (github.com/luxfi/pulsar). Used by the Warp 2.0 PulsarPulse
+	// (lux.network/pulsar). Used by the Warp 2.0 PulsarPulse
 	// lane for source-chain transcript-bound threshold signatures.
 	SchemePulsar Scheme = "pulsar"
 
 	// SchemeCorona is Lux's production R-LWE post-quantum threshold
-	// scheme (github.com/luxfi/corona). Used by Warp 2.0 as an
+	// scheme (lux.network/corona). Used by Warp 2.0 as an
 	// alternate Pulse implementation; the wire format is identical
 	// to SchemePulsar (Pulse byte layout, not algorithm-identifying).
 	// Replaces the older "Corona" enum value carried over from
@@ -95,7 +95,7 @@ const (
 // from:
 //
 //   - Lux primary-network validator-identity signatures (use
-//     "lux-validator-identity-v1" — see luxfi/ids).
+//     "lux-validator-identity-v1" — see lux.network/ids).
 //   - Hanzo / Zoo / Pars chain-internal signatures (use their
 //     own per-chain context strings).
 //   - Pulsar consensus pulses (use "QUASAR-PULSAR-BUNDLE-v1" — see

@@ -1,6 +1,6 @@
 # warp Module Documentation
 
-Module: `github.com/luxfi/warp`
+Module: `lux.network/warp`
 Version: v1.22.0
 Status: Active development
 
@@ -11,7 +11,7 @@ Lux Warp is the cross-chain messaging (XCM) protocol for Lux Network. It enables
 ## Architecture
 
 ```
-github.com/luxfi/warp
+lux.network/warp
 ├── message.go         # Message - the signed subject (folds the PQ lineage)
 ├── codec.go           # ZAP domain constants (D / per-lane DST tags), digest D
 ├── zap.go             # ZAP canonical-TLV wire codec (the ONE codec)
@@ -59,11 +59,11 @@ github.com/luxfi/warp
 
 ```go
 require (
-    github.com/luxfi/crypto v1.19.17  // BLS cryptography
-    github.com/luxfi/geth v1.16.98    // EVM types (common.Hash)
-    github.com/luxfi/ids v1.2.15      // ID types
-    github.com/luxfi/p2p v1.21.1      // P2P networking
-    github.com/luxfi/pq v1.0.3        // posture gate (pq.ValidateMode)
+    lux.network/crypto v1.19.17  // BLS cryptography
+    lux.network/geth v1.16.98    // EVM types (common.Hash)
+    lux.network/ids v1.2.15      // ID types
+    lux.network/p2p v1.21.1      // P2P networking
+    lux.network/pq v1.0.3        // posture gate (pq.ValidateMode)
 )
 ```
 

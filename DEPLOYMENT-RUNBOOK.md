@@ -26,7 +26,7 @@ If the chain is `classical` or `hybrid`, set
 warp signature registry:
 
 ```go
-import "github.com/luxfi/warp/crypto/signature"
+import "lux.network/warp/crypto/signature"
 
 cfg := signature.Config{
     LegacyClassicalEnabled: true, // hybrid/classical only

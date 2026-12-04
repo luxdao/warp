@@ -50,7 +50,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/luxfi/ids"
+	"lux.network/ids"
 )
 
 // FinalityEvidenceKind names a finality-evidence lane. The KIND — never the

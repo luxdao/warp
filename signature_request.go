@@ -9,8 +9,8 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/luxfi/ids"
-	"github.com/luxfi/p2p"
+	"lux.network/ids"
+	"lux.network/p2p"
 )
 
 // SignatureHandlerID is the protocol ID for warp signature handling

@@ -298,7 +298,7 @@ that frame them, are little-endian per LP-073 §5.
 
 ## Reference implementation
 
-* Go (canonical): `github.com/luxfi/warp` (this module). Wire codec
+* Go (canonical): `lux.network/warp` (this module). Wire codec
   in `zap.go`; domain constants + `D` construction in `codec.go`;
   `Message` in `message.go`; `Envelope` in `envelope.go`; Beam in
   `signature.go`; Pulse wiring in `pulsar/`.
@@ -307,7 +307,7 @@ that frame them, are little-endian per LP-073 §5.
   `TestE2E_KAT_PQEnvelope_WireBytesStable` refuses any drift.
 * Rust port: planned at `lux_warp` after the Go canonical's KAT
   manifest is pinned.
-* TypeScript port: `@luxfi/warp` for browser / SDK consumers; Beam
+* TypeScript port: `@luxdao/warp` for browser / SDK consumers; Beam
   verification first, Pulse verification follows the kernel WASM port.
 
 ## References

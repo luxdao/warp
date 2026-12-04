@@ -5,7 +5,7 @@ description: API reference for P2P message handling
 
 # Handler API
 
-Package: `github.com/luxfi/warp`
+Package: `lux.network/warp`
 
 ## Handler Interface
 
@@ -95,7 +95,7 @@ Called when a request fails (timeout, connection error, etc.).
 
 ## P2P Error Types
 
-From `github.com/luxfi/p2p`:
+From `lux.network/p2p`:
 
 ```go
 type Error struct {
@@ -113,9 +113,9 @@ import (
     "context"
     "time"
 
-    "github.com/luxfi/ids"
-    "github.com/luxfi/p2p"
-    "github.com/luxfi/warp"
+    "lux.network/ids"
+    "lux.network/p2p"
+    "lux.network/warp"
 )
 
 type WarpHandler struct {

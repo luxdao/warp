@@ -150,7 +150,7 @@ To migrate a chain config from Warp 1.18.x to Warp 1.19.x:
 ## API surface
 
 The opt-in flag is defined in
-`github.com/luxfi/warp/crypto/signature/interface.go`:
+`lux.network/warp/crypto/signature/interface.go`:
 
 ```go
 // Config is the operator-facing posture knob for the signature

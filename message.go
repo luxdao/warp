@@ -6,7 +6,7 @@ package warp
 import (
 	"fmt"
 
-	"github.com/luxfi/ids"
+	"lux.network/ids"
 )
 
 // MessageHashProfileTag is the GENERIC message-level hash-profile tag a

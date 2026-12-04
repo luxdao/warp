@@ -22,10 +22,10 @@ import (
 	"math/big"
 	"os"
 
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/ids"
-	"github.com/luxfi/warp"
-	"github.com/luxfi/warp/teleport"
+	"lux.network/geth/common"
+	"lux.network/ids"
+	"lux.network/warp"
+	"lux.network/warp/teleport"
 )
 
 type Fixture struct {

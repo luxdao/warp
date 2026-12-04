@@ -29,8 +29,8 @@ package warp
 import (
 	"fmt"
 
-	mldsa65 "github.com/luxfi/crypto/pq/mldsa/mldsa65"
-	"github.com/luxfi/ids"
+	mldsa65 "lux.network/crypto/pq/mldsa/mldsa65"
+	"lux.network/ids"
 )
 
 // pulsarLaneContext is the FIPS-204 §5.2 domain-separation context bound into

@@ -10,7 +10,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/luxfi/ids"
+	"lux.network/ids"
 )
 
 // --- v3 fakes (uniquely named to avoid colliding with other test helpers) ---

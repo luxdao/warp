@@ -22,9 +22,9 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/luxfi/crypto/bls"
-	mldsa65 "github.com/luxfi/crypto/pq/mldsa/mldsa65"
-	"github.com/luxfi/ids"
+	"lux.network/crypto/bls"
+	mldsa65 "lux.network/crypto/pq/mldsa/mldsa65"
+	"lux.network/ids"
 	"github.com/stretchr/testify/require"
 )
 

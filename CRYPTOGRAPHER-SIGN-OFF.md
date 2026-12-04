@@ -1,8 +1,8 @@
-# Cryptographer sign-off — luxfi/warp Tier A
+# Cryptographer sign-off — lux.network/warp Tier A
 
 > Independent review of the Lux Warp cross-chain messaging protocol
 > at the Tier A push (commit pending; this document is part of the
-> push). Module: `github.com/luxfi/warp`.
+> push). Module: `lux.network/warp`.
 > Date of review: 2026-05-18.
 > Reviewer: cryptographer agent (Lux internal review).
 
@@ -92,13 +92,13 @@ algorithmic or implementation defects.
       `crypto/signature`, `pulsar/`, `socket/`, `teleport/`,
       `bridge/`, `payload/`. The single build failure
       (`precompile/`) is a pre-existing transitive `geth/trie/utils/
-      verkle.go` interface-mismatch error in `luxfi/geth@v1.16.79`
+      verkle.go` interface-mismatch error in `lux.network/geth@v1.16.79`
       — out of scope for warp. Not introduced by this push.
 - [x] **Test suite, race.**
       `GOWORK=off go test -count=1 -race -timeout 240s ./ ./crypto/
       signature/` →
-      `ok github.com/luxfi/warp 1.45s` +
-      `ok github.com/luxfi/warp/crypto/signature 1.62s`.
+      `ok lux.network/warp 1.45s` +
+      `ok lux.network/warp/crypto/signature 1.62s`.
 - [x] **PQ-default registry tests.**
       `TestE2E_DefaultRegistry_IsPQNative` confirms PQ posture;
       `TestE2E_OptInRegistry_AdmitsClassical` confirms opt-in path.
@@ -120,7 +120,7 @@ algorithmic or implementation defects.
       mutually distinct (`TestLaneSigningBytesDistinct`); the
       scheme-layer `SignContextWarpV1 = "lux-warp-cross-chain-v1"`
       (`crypto/signature/interface.go`) and the consensus-side
-      Pulsar tag `"QUASAR-PULSAR-BUNDLE-v1"` (in `luxfi/pulsar`)
+      Pulsar tag `"QUASAR-PULSAR-BUNDLE-v1"` (in `lux.network/pulsar`)
       are distinct from them and from each other. A signature in
       one lane cannot verify in another (FIPS 204 §5.2 context
       binding plus per-lane DSTs).
@@ -185,7 +185,7 @@ No finding. **CLEAN.**
 ### F-3 — Posture gate is single-point and audit-grep'able
 
 The strict-PQ refusal path lives in exactly one place:
-`pq.ValidateMode` (`github.com/luxfi/pq/gate.go`, 16 lines). Warp
+`pq.ValidateMode` (`lux.network/pq/gate.go`, 16 lines). Warp
 provides exactly one `PQEvidencer` implementation
 (`Envelope.HasPQEvidence`). Audit pipelines grep ONE identifier
 (`ErrClassicalAuthForbidden`) and find every refusal site in the
@@ -269,7 +269,7 @@ to avoid confusing future readers. Tracked as Gate-4 below.
 
 ### Gate-1: Cross-language port schedule disclosure
 
-Rust `lux_warp` and TypeScript `@luxfi/warp` are referenced in
+Rust `lux_warp` and TypeScript `@luxdao/warp` are referenced in
 `SUBMISSION.md` as "planned" / "for browser / SDK consumers" but
 do not yet exist. The Tier A push commits to a port schedule in
 `CHANGELOG.md`.
@@ -282,7 +282,7 @@ TypeScript port v0.1.
 
 `TRANSPORT.md` (NEW) documents that warp produces transport-
 agnostic signed envelopes consumed by ZAP-transport-capable
-subsystems (`github.com/luxfi/zap`). This is the canonical shape;
+subsystems (`lux.network/zap`). This is the canonical shape;
 no wire protocol of warp's own.
 
 **Required for Tier A publish**: confirm with the ZAP team that

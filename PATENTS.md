@@ -32,7 +32,7 @@ This document covers patent rights and patent posture for:
 - The **KAT vectors** in `scripts/kat/envelope_kat.json` and the
   oracle that generates them.
 - The **cross-language reference ports** (Rust `lux_warp`,
-  TypeScript `@luxfi/warp`) when they conform byte-for-byte to
+  TypeScript `@luxdao/warp`) when they conform byte-for-byte to
   the KAT manifest.
 
 It does NOT cover, and explicitly DISCLAIMS, the following prior art:

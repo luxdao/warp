@@ -17,8 +17,8 @@ import (
 	"bytes"
 	"testing"
 
-	"github.com/luxfi/crypto/bls"
-	"github.com/luxfi/ids"
+	"lux.network/crypto/bls"
+	"lux.network/ids"
 )
 
 func FuzzEnvelope(f *testing.F) {

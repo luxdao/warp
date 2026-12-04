@@ -26,7 +26,7 @@ import (
 	"crypto/rand"
 	"testing"
 
-	corona "github.com/luxfi/corona/threshold"
+	corona "lux.network/corona/threshold"
 )
 
 // FuzzPulseDeserialize runs DeserializeCoronaSig over arbitrary bytes and

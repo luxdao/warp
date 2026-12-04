@@ -55,11 +55,11 @@ in their own packages:
 
 | layer                          | status                                                       |
 |--------------------------------|--------------------------------------------------------------|
-| Validator identity (sig)       | **DONE** ML-DSA-65 via `luxfi/node` + `luxfi/ids` v1.2.10    |
+| Validator identity (sig)       | **DONE** ML-DSA-65 via `lux.network/node` + `lux.network/ids` v1.2.10    |
 | Handshake KEM                  | **DONE** ML-KEM-768 keys loaded; consumer wiring open        |
 | NodeID derivation              | **DONE** SHAKE256-384, wire scheme byte 0x42                 |
 | EVM precompiles                | **DONE** AllForbidden gate, ecrecover + classical refused    |
-| EVM tx envelope                | **DONE** MLDSATxType (0x42) + MLDSASigner in `luxfi/geth`    |
+| EVM tx envelope                | **DONE** MLDSATxType (0x42) + MLDSASigner in `lux.network/geth`    |
 | EVM tx-pool admission          | **DONE** refuses classical types under ActivePQProfile       |
 | DEX SignedOrder                | **DONE** SignedOrderPQ in `lx/dex`                           |
 | FHE parameters                 | **DONE** PN9QP27_STD128Q via `DefaultParamsForProfile`       |
@@ -87,7 +87,7 @@ once enough peers carry the PQ lane).
 ## Adopting Warp profile in a downstream package
 
 ```go
-import "github.com/luxfi/warp"
+import "lux.network/warp"
 
 // At chain boot, read the operator config:
 profile, err := warp.ProfileFromString(chainCfg.WarpProfile) // "classical" | "hybrid" | "strict-pq"
@@ -110,7 +110,7 @@ case warp.LaneClassical:
 One JSON config field (`warpProfile`) on each chain. One library
 call per verification. The same naming convention as
 `lx/dex.SecurityProfile`, `lux/fhe.SecurityProfile`, and
-`luxfi/evm`'s `PQProfile` gate — `ProfileFromPQFlag`,
+`lux.network/evm`'s `PQProfile` gate — `ProfileFromPQFlag`,
 `IsPostQuantum`, `ErrClassicalAuthForbidden` exist on every layer.
 
 ## Classical primitives are NEVER trusted under strict-PQ

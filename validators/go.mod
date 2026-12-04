@@ -1,3 +1,3 @@
-module github.com/luxfi/warp/validators
+module lux.network/warp/validators
 
 go 1.26.4

@@ -8,9 +8,9 @@ import (
 	"math/big"
 	"testing"
 
-	"github.com/luxfi/geth/common"
-	"github.com/luxfi/ids"
-	"github.com/luxfi/warp"
+	"lux.network/geth/common"
+	"lux.network/ids"
+	"lux.network/warp"
 )
 
 func sample(t *testing.T) *TeleportPayload {

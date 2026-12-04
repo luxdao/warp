@@ -1,7 +1,7 @@
 # CHANGELOG — Lux Warp Cross-Chain Messaging
 
 All notable wire-format-affecting and posture-affecting changes
-to `github.com/luxfi/warp` are documented in this file.
+to `lux.network/warp` are documented in this file.
 
 The format is based on Keep a Changelog. Lux Warp follows
 semantic versioning at the **wire format** level: a major-version

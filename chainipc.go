@@ -9,8 +9,8 @@ import (
 	"path/filepath"
 	"slices"
 
-	"github.com/luxfi/ids"
-	log "github.com/luxfi/log"
+	"lux.network/ids"
+	log "lux.network/log"
 )
 
 const (

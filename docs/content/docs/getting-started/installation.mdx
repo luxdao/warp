@@ -13,7 +13,7 @@ description: Install and configure Lux Warp for your project
 ## Install via Go
 
 ```bash
-go get github.com/luxfi/warp@v1.18.0
+go get lux.network/warp@v1.18.0
 ```
 
 ## Dependencies
@@ -22,10 +22,10 @@ Warp depends on the following Lux packages:
 
 ```go
 require (
-    github.com/luxfi/crypto v1.17.25  // BLS cryptography
-    github.com/luxfi/geth v1.16.53    // EVM types
-    github.com/luxfi/ids v1.2.4       // ID types
-    github.com/luxfi/p2p v1.4.6       // P2P networking
+    lux.network/crypto v1.17.25  // BLS cryptography
+    lux.network/geth v1.16.53    // EVM types
+    lux.network/ids v1.2.4       // ID types
+    lux.network/p2p v1.4.6       // P2P networking
 )
 ```
 
@@ -33,10 +33,10 @@ require (
 
 ```go
 import (
-    "github.com/luxfi/warp"
-    "github.com/luxfi/warp/payload"
-    "github.com/luxfi/warp/backend"
-    "github.com/luxfi/warp/signer"
+    "lux.network/warp"
+    "lux.network/warp/payload"
+    "lux.network/warp/backend"
+    "lux.network/warp/signer"
 )
 ```
 
@@ -49,8 +49,8 @@ package main
 
 import (
     "fmt"
-    "github.com/luxfi/warp"
-    "github.com/luxfi/ids"
+    "lux.network/warp"
+    "lux.network/ids"
 )
 
 func main() {

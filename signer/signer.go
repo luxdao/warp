@@ -8,8 +8,8 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/luxfi/crypto/bls"
-	"github.com/luxfi/warp"
+	"lux.network/crypto/bls"
+	"lux.network/warp"
 )
 
 // Signer is an interface for signing warp messages

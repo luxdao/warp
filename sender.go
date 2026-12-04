@@ -3,7 +3,7 @@
 
 package warp
 
-import "github.com/luxfi/p2p"
+import "lux.network/p2p"
 
 // SendConfig is an alias for p2p.SendConfig for backward compatibility
 type SendConfig = p2p.SendConfig

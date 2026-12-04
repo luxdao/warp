@@ -22,7 +22,7 @@ package warp
 import (
 	"fmt"
 
-	"github.com/luxfi/ids"
+	"lux.network/ids"
 )
 
 // quasarFinalitySubjectDST is the domain-separation tag folded into M. It is

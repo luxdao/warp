@@ -14,9 +14,9 @@ package pulsar
 import (
 	"testing"
 
-	corona "github.com/luxfi/corona/threshold"
-	"github.com/luxfi/ids"
-	"github.com/luxfi/warp"
+	corona "lux.network/corona/threshold"
+	"lux.network/ids"
+	"lux.network/warp"
 	"github.com/stretchr/testify/require"
 )
 
